@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAFBF7;
+    color: #10271D;
+    color-scheme: light;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  html.dark {
+    background-color: #0B1712;
+    color: #F0F4F2;
+    color-scheme: dark;
+  }
+  
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+  
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom Scrollbar for Light & Dark Architectural Themes */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAFBF7;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0B1712;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8DFD9;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #1F3D2F;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2E5A44;
+}
+
+/* Light & Dark Architectural Glassmorphism & Cards */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(16, 39, 29, 0.08);
+  box-shadow: 0 10px 30px rgba(16, 39, 29, 0.04);
+}
+
+.dark .glass-panel {
+  background: rgba(16, 39, 29, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(139, 182, 158, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.glass-panel-interactive {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(16, 39, 29, 0.08);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .glass-panel-interactive {
+  background: rgba(16, 39, 29, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(139, 182, 158, 0.15);
+}
+
+.glass-panel-interactive:hover {
+  background: #FFFFFF;
+  border-color: rgba(45, 106, 79, 0.35);
+  box-shadow: 0 20px 45px rgba(45, 106, 79, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  transform: translateY(-3px);
+}
+
+.dark .glass-panel-interactive:hover {
+  background: rgba(20, 50, 37, 0.9);
+  border-color: rgba(139, 182, 158, 0.4);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Blueprint Grid Backgrounds */
+.blueprint-grid {
+  background-color: #FAFBF7;
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(45, 106, 79, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 106, 79, 0.06) 1px, transparent 1px);
+}
+
+.dark .blueprint-grid {
+  background-color: #0B1712;
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(139, 182, 158, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 182, 158, 0.07) 1px, transparent 1px);
+}
+
+/* Glow Effects */
+.glow-emerald {
+  box-shadow: 0 0 35px rgba(45, 106, 79, 0.25);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 35px rgba(6, 182, 212, 0.25);
+}
+
+/* Aceternity Shimmer Keyframes */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 2.5s infinite;
+}
+
+/* Gradient Text Utilities */
+.gradient-text-emerald {
+  background: linear-gradient(135deg, #10271D 0%, #2D6A4F 50%, #8BB69E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .gradient-text-emerald {
+  background: linear-gradient(135deg, #FFFFFF 0%, #8BB69E 50%, #52B788 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Canvas reset */
+canvas {
+  outline: none;
+}
